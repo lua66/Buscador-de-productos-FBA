@@ -2,570 +2,108 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>BPA </title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f7d5a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <!-- FAVICON -->
-  <link rel="icon" type="image/png" href="bpa-icono.png">
+  <title>Plan Bienestar</title>
+ <!-- Imagen al compartir la URL -->
+<meta property="og:title" content="Plan Bienestar – Semana 1">
+<meta property="og:description" content="Plan semanal de dieta, ejercicios y pequeño gym.">
+<meta property="og:image" content="https://TU-URL/logo.png">
+<meta property="og:type" content="website">
 
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #0f172a;
-      color: #e5e7eb;
-      margin: 0;
-      display: flex;
-      justify-content: center;
-    }
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://TU-URL/logo.png">
 
-    .container {
-      max-width: 960px;
-      width: 100%;
-      padding: 24px 16px 48px;
-    }
 
-    h1 {
-      font-size: 24px;
-      color: #facc15;
-      margin-bottom: 10px;
-      text-align: center;
-    }
 
-    .card {
-      background: #020617;
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid #1e293b;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    }
+<meta property="og:type" content="website" />
 
-    label {
-      font-size: 14px;
-      margin-bottom: 6px;
-      display: block;
-    }
+<!-- Extra recomendado -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://TU-DOMINIO-O-URL/preview.jpg" />
 
-    input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      background: #020617;
-      border: 1px solid #475569;
-      color: #e5e7eb;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
-
-    .flex-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .flex-item {
-      flex: 1;
-      min-width: 160px;
-    }
-
-    button {
-      padding: 12px 16px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      color: white;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-main {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      width: 100%;
-      justify-content: center;
-      margin-top: 10px;
-    }
-
-    .btn-amazon {
-      background: linear-gradient(135deg, #15803d, #0f5e2d);
-      justify-content: center;
-      white-space: nowrap;
-    }
-
-    .btn-small {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 999px;
-      border: 1px solid #1f2937;
-      background: #0f172a;
-      color: #e5e7eb;
-      cursor: pointer;
-    }
-
-    .btn-small-primary {
-      background: #0369a1;
-      border-color: #0ea5e9;
-      color: #e0f2fe;
-    }
-
-    .btn-small-danger {
-      background: #7f1d1d;
-      border-color: #b91c1c;
-      color: #fee2e2;
-    }
-
-    .profit-badge {
-      display: inline-block;
-      min-width: 64px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .profit-low { background:#450a0a; color:#fecaca; }
-    .profit-mid { background:#78350f; color:#ffedd5; }
-    .profit-high { background:#065f46; color:#bbf7d0; }
-    .profit-empty { background:transparent; color:#9ca3af; }
-
-    #historyCard {
-      margin-top: 18px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #020617;
-      border: 1px solid #1f2937;
-      display: none;
-    }
-
-    #historyList {
-      margin-top: 8px;
-      max-height: 200px;
-      overflow-y: auto;
-      list-style: none;
-      padding-left: 0;
-    }
-
-    #historyList li {
-      padding: 6px 0;
-      border-bottom: 1px solid #111827;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
-    .provider-card {
-      margin-top: 18px;
-      padding: 12px 12px 14px;
-      border-radius: 12px;
-      background:#020617;
-      border:1px solid #1f2937;
-    }
-
-    .provider-row {
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top:8px;
-      margin-bottom:8px;
-    }
-
-    .provider-row .flex-item {
-      min-width:140px;
-    }
-
-    .provider-metrics {
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      font-size:13px;
-      align-items:center;
-    }
-
-    .quality-label {
-      display:inline-block;
-      margin-top:6px;
-      padding:4px 10px;
-      border-radius:999px;
-      font-size:12px;
-    }
-
-    .ql-bad { background:#7f1d1d; color:#fee2e2; }
-    .ql-mid { background:#78350f; color:#ffedd5; }
-    .ql-good { background:#065f46; color:#bbf7d0; }
-
-    /* Responsive pequeño detalle */
-    @media (max-width: 640px) {
-      .provider-row .flex-item {
-        flex:1 1 48%;
-      }
-      .provider-metrics {
-        flex-direction:column;
-        align-items:flex-start;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-<div class="container">
+  <div class="wrap">
 
-  <!-- LOGO BPA -->
-  <div style="text-align:center; margin-bottom:30px;">
-    <img src="bpa-icono.png" alt="BPA" style="width:120px;">
-  </div>
-
-  <div class="card">
-
-    <!-- Buscador de Amazon -->
-    <div style="margin-bottom:16px; padding:10px 12px; border-radius:12px; background:#020617; border:1px solid #1f2937;">
-      <div style="font-size:13px; margin-bottom:6px; color:#cbd5f5;">
-        Buscador directo en Amazon 
+    <!-- TOP BAR -->
+    <div class="card topbar">
+      <div class="brand">
+        <h1>Hola 🌷</h1>
+        <p>Semana 1 · Elige cada día y ve paso a paso</p>
       </div>
 
-      <div class="flex-row">
-        <input type="text" id="amazonSearchInput" placeholder="Buscar en Amazon…" style="flex:1;">
-        <button type="button" id="amazonSearchBtn" class="btn-amazon">Buscar 🛒</button>
+      <div class="actions">
+        <a class="btn wa"
+           href="https://wa.me/34608180231?text=Hola%20tengo%20una%20duda%20con%20el%20plan%20de%20esta%20semana%20😊"
+           target="_blank" rel="noopener">Hablar con Coach 💬</a>
+
+        <button class="btn home" id="btnHome" type="button">Inicio</button>
       </div>
     </div>
 
-    <!-- Título -->
-    <h1> 👀 Buscador de productos + calculadora FBA</h1>
+    <div class="grid">
 
-    <!-- FORMULARIO PRINCIPAL -->
-    <form id="searchForm">
+      <!-- HOME -->
+      <div class="card" id="homeCard">
+        <strong>Tu semana #1</strong>
 
-      <label>Nombre del producto</label>
-      <input id="productName" type="text" placeholder="Ej: Funko POP Jack Skellington">
+        <div class="weekGrid" id="weekGrid"></div>
 
-      <label>EAN / Código del producto (opcional)</label>
-      <input id="productCode" type="text" placeholder="EAN, ISBN, referencia, etc.">
-
-      <div class="flex-row">
-        <div class="flex-item">
-          <label>Precio Amazon (€)</label>
-          <input id="amazonPrice" type="number" step="0.01">
+        <div class="phraseBox">
+          <strong>🌟 Mensaje de hoy</strong>
+          <div class="phraseText" id="phraseText"></div>
+          <div class="miniNote" id="phraseHint"></div>
         </div>
 
-        <div class="flex-item">
-          <label>Tamaño Producto FBA (coste estimado)</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:13px;">
-            <label><input type="radio" name="fbaSize" value="small" checked> Pequeño (~2,20€)</label>
-            <label><input type="radio" name="fbaSize" value="medium"> Mediano (~2,90€)</label>
-            <label><input type="radio" name="fbaSize" value="large"> Grande (~3,70€)</label>
-            <label><input type="radio" name="fbaSize" value="xlarge"> Muy grande (~4,50€)</label>
+        <!-- PEQUEÑO GYM (funcional) -->
+        <div class="phraseBox">
+          <strong>🏋️ Tu pequeño gym</strong>
+          <div class="gymList">
+            <div class="gymItem" data-gym="yoga">YOGA <span>›</span></div>
+            <div class="gymItem" data-gym="pilates">PILATES <span>›</span></div>
+            <div class="gymItem" data-gym="tonificacion">TONIFICACIÓN <span>›</span></div>
           </div>
         </div>
       </div>
 
-      <div class="flex-row">
-        <div class="flex-item">
-          <label>Coste Fees-FBA estimado (€)</label>
-          <input id="fbaFees" type="number" readonly>
+      <!-- DÍA (DIETA + EJERCICIO) -->
+      <div class="card dayView" id="dayCard">
+        <h2 id="dayTitle"></h2>
+        <p class="dayMoodLine" id="dayMood"></p>
+
+        <div class="task">
+          <h3>🍽️ Dieta</h3>
+          <p id="dietText"></p>
+          <div class="toggle" id="dietToggle">✔️ Dieta hecha</div>
         </div>
-      </div>
 
-      <button type="submit" class="btn-main">Generar búsqueda en Google 🔍</button>
-
-    </form>
-
-    <div id="queryPreview" style="margin-top:10px; font-size:13px; color:#9ca3af;"></div>
-
-    <!-- CALCULADORA DE PROVEEDOR -->
-    <div class="provider-card">
-      <div style="font-size:13px; margin-bottom:4px; color:#e5e7eb;">
-        Calculadora rápida de proveedor (para este producto)
-      </div>
-      <div class="provider-row">
-        <div class="flex-item">
-          <label>Precio proveedor (€)</label>
-          <input id="providerPrice" type="number" step="0.01">
+        <div class="task">
+          <h3>🏃‍♀️ Ejercicio</h3>
+          <p id="workText"></p>
+          <div class="toggle" id="workToggle">✔️ Ejercicio hecho</div>
         </div>
-        <div class="flex-item">
-          <label>Envío proveedor (€)</label>
-          <input id="providerShipping" type="number" step="0.01">
-        </div>
+
+        <div class="closeDay" id="closeDay">Volver</div>
       </div>
-      <div class="provider-metrics">
-        <span>Total proveedor: <strong id="provTotal">–</strong></span>
-        <span>Beneficio: <span id="provProfit" class="profit-badge profit-empty">–</span></span>
-        <span>ROI: <strong id="provRoi">–</strong></span>
+
+      <!-- GYM -->
+      <div class="card dayView" id="gymCard">
+        <h2 id="gymTitle"></h2>
+        <p id="gymSubtitle"></p>
+        <div id="gymDays"></div>
+        <div class="closeDay" id="closeGym">Volver</div>
       </div>
-      <div id="qualityLabel" class="quality-label" style="display:none;"></div>
+
     </div>
-
-    <!-- Historial -->
-    <div id="historyCard">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span>Historial (últimas 10 búsquedas – se borran a las 24h)</span>
-        <div style="display:flex; gap:6px;">
-          <button id="btnShowHistory" class="btn-small btn-small-primary" type="button">Ver</button>
-          <button id="btnDownloadHistory" class="btn-small" type="button">Descargar</button>
-          <button id="btnClearHistory" class="btn-small btn-small-danger" type="button">Borrar</button>
-        </div>
-      </div>
-
-      <ul id="historyList"></ul>
-    </div>
-
   </div>
-</div>
 
-<script>
-const STORAGE_KEY = "mvpBuscadorHistorial";
-const MAX_HISTORY = 10;
-const EXPIRATION_MS = 24 * 60 * 60 * 1000;
-
-const STORE_SITES = [
-  "site:tiendasmgi.es",
-  "site:frikibunker.es",
-  "site:juguetilandia.com",
-  "site:funko.com/es",
-  "site:electrowifi.es",
-  "site:inpexopcion.com",
-  "site:playmycenter.com",
-  "site:comicstores.es",
-  "site:supermercadodeljuguete.es",
-  "site:leprechaun.es",
-  "site:videooca.com",
-  "site:bixoto.com",
-  "site:tradeinn.com/kidinn",
-  "site:elcorteingles.es"
-];
-
-const FBA_ESTIMATES = {
-  small: 2.20,
-  medium: 2.90,
-  large: 3.70,
-  xlarge: 4.50
-};
-
-function updateFBA() {
-  const sel = document.querySelector('input[name="fbaSize"]:checked').value;
-  document.getElementById("fbaFees").value = FBA_ESTIMATES[sel].toFixed(2);
-}
-
-function parseNum(v){ return parseFloat(String(v).replace(",", ".")) || 0; }
-
-/* CALCULO PROVEEDOR */
-function recalcProvider() {
-  const amazonPrice = parseNum(document.getElementById("amazonPrice").value);
-  const fba = parseNum(document.getElementById("fbaFees").value);
-  const price = parseNum(document.getElementById("providerPrice").value);
-  const ship = parseNum(document.getElementById("providerShipping").value);
-
-  const totalSpan = document.getElementById("provTotal");
-  const profitBadge = document.getElementById("provProfit");
-  const roiSpan = document.getElementById("provRoi");
-  const qualityLabel = document.getElementById("qualityLabel");
-
-  qualityLabel.style.display = "none";
-  qualityLabel.textContent = "";
-  qualityLabel.className = "quality-label";
-
-  if (!price && !ship) {
-    totalSpan.textContent = "–";
-    profitBadge.textContent = "–";
-    profitBadge.className = "profit-badge profit-empty";
-    roiSpan.textContent = "–";
-    return;
-  }
-
-  const total = price + ship;
-  totalSpan.textContent = total.toFixed(2) + " €";
-
-  if (!amazonPrice) {
-    profitBadge.textContent = "–";
-    profitBadge.className = "profit-badge profit-empty";
-    roiSpan.textContent = "–";
-    return;
-  }
-
-  const profit = amazonPrice - fba - total;
-  const roi = profit / total * 100;
-
-  profitBadge.textContent = profit.toFixed(2) + " €";
-
-  if (profit < 2) {
-    profitBadge.className = "profit-badge profit-low";
-    qualityLabel.classList.add("ql-bad");
-    qualityLabel.textContent = "❌ No aconsejable (beneficio < 2€)";
-    qualityLabel.style.display = "inline-block";
-  } else if (profit <= 3) {
-    profitBadge.className = "profit-badge profit-mid";
-    qualityLabel.classList.add("ql-mid");
-    qualityLabel.textContent = "⚠️ Aconsejable (beneficio entre 2€ y 3€)";
-    qualityLabel.style.display = "inline-block";
-  } else {
-    profitBadge.className = "profit-badge profit-high";
-    qualityLabel.classList.add("ql-good");
-    qualityLabel.textContent = "✅ Excelente producto (beneficio > 3€)";
-    qualityLabel.style.display = "inline-block";
-  }
-
-  roiSpan.textContent = roi.toFixed(1) + " %";
-}
-
-/* HISTORIAL */
-function loadHistory() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    let arr = raw ? JSON.parse(raw) : [];
-    const now = Date.now();
-    arr = arr.filter(item => now - item.createdAt <= EXPIRATION_MS);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    return arr;
-  } catch { return []; }
-}
-
-function saveHistory(arr) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-}
-
-function addToHistory(entry) {
-  let hist = loadHistory();
-  hist.unshift(entry);
-  if (hist.length > MAX_HISTORY) hist = hist.slice(0, MAX_HISTORY);
-  saveHistory(hist);
-  renderHistoryList();
-}
-
-function renderHistoryList() {
-  const hist = loadHistory();
-  const card = document.getElementById("historyCard");
-  const list = document.getElementById("historyList");
-  list.innerHTML = "";
-
-  if (!hist.length) {
-    card.style.display = "none";
-    return;
-  }
-
-  card.style.display = "block";
-
-  hist.forEach((h) => {
-    const li = document.createElement("li");
-
-    li.innerHTML = `
-      <span>${h.productName} (${h.productCode || "sin código"}) | Amazon: ${h.amazonPrice}€ | FBA: ${h.fbaFee}€</span>
-      <span style="opacity:.7;">${new Date(h.createdAt).toLocaleString()}</span>
-    `;
-
-    list.appendChild(li);
-  });
-}
-
-/* EVENTOS HISTORIAL */
-document.getElementById("btnClearHistory").addEventListener("click", () => {
-  if (!confirm("¿Seguro que quieres borrar todo el historial?")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  renderHistoryList();
-});
-
-document.getElementById("btnShowHistory").addEventListener("click", renderHistoryList);
-
-document.getElementById("btnDownloadHistory").addEventListener("click", () => {
-  const hist = loadHistory();
-  if (!hist.length) return alert("No hay historial.");
-
-  let csv = "Fecha,Producto,Código,Precio Amazon,FBA\n";
-  hist.forEach(h => {
-    csv += `"${new Date(h.createdAt).toISOString()}","${h.productName}","${h.productCode || ""}",${h.amazonPrice},${h.fbaFee}\n`;
-  });
-
-  const blob = new Blob([csv], {type:"text/csv"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "historial.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-/* BUSCADOR AMAZON con afiliado */
-document.getElementById("amazonSearchBtn").addEventListener("click",()=>{
-  const q=document.getElementById("amazonSearchInput").value.trim();
-  if(!q){
-    alert("Escribe un nombre para buscar en Amazon.");
-    return;
-  }
-
-  const affiliateTag = "loyalty0a-21";
-
-  const amazonUrl =
-    "https://www.amazon.es/s?k=" +
-    encodeURIComponent(q) +
-    "&tag=" + affiliateTag;
-
-  window.open(amazonUrl, "_blank");
-});
-
-/* FORMULARIO PRINCIPAL: BUSCAR EN TIENDAS + GOOGLE */
-document.getElementById("searchForm").addEventListener("submit", e => {
-  e.preventDefault();
-
-  let name = document.getElementById("productName").value.trim();
-  const code = document.getElementById("productCode").value.trim();
-
-  if (!name && !code) {
-    return alert("Escribe un nombre o un código.");
-  }
-
-  let terms = [];
-  if (name) terms.push(`"${name}"`);
-  if (code) terms.push(code);
-  const productQuery = terms.join(" ");
-
-  /* PRIMERA BÚSQUEDA: solo tiendas seleccionadas */
-  const sitesPart = STORE_SITES.join(" OR ");
-  const firstQuery = `${productQuery} (${sitesPart})`;
-  const googleSelectedUrl =
-    "https://www.google.com/search?q=" + encodeURIComponent(firstQuery);
-  window.open(googleSelectedUrl, "_blank");
-
-  /* SEGUNDA BÚSQUEDA GLOBAL */
-  const secondQuery =
-    `${productQuery} comprar precio oferta tienda proveedor`;
-  const googleGlobalUrl =
-    "https://www.google.com/search?q=" + encodeURIComponent(secondQuery);
-
-  setTimeout(() => {
-    window.open(googleGlobalUrl, "_blank");
-  }, 1000);
-
-  document.getElementById("queryPreview").textContent =
-    "Buscando primero en tus tiendas, luego en TODO Google…";
-
-  /* Guardar historial */
-  const amazonPrice = parseNum(document.getElementById("amazonPrice").value);
-  const fbaFee = parseNum(document.getElementById("fbaFees").value);
-
-  const entry = {
-    createdAt: Date.now(),
-    productName: name || "(solo código)",
-    productCode: code,
-    amazonPrice,
-    fbaFee
-  };
-
-  addToHistory(entry);
-  recalcProvider();
-});
-
-/* EVENTOS DE CALCULO */
-document.getElementById("providerPrice").addEventListener("input", recalcProvider);
-document.getElementById("providerShipping").addEventListener("input", recalcProvider);
-document.getElementById("amazonPrice").addEventListener("input", recalcProvider);
-document.querySelectorAll('input[name="fbaSize"]').forEach(r =>
-  r.addEventListener("change",()=>{updateFBA(); recalcProvider();})
-);
-
-/* init */
-updateFBA();
-renderHistoryList();
-recalcProvider();
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
